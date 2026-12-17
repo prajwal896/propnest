@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PropNest — Real Estate CRM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'success': '#165B46',
+            'on-success': '#FFFFFF',
+            'success-container': '#AEF0D4',
+            'on-success-container': '#002116',
+            'warning': '#9C431E',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FFDBCE',
+            'on-warning-container': '#380D00',
+            'light-primary': '#004231',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#165B46',
+            'light-on-primary-container': '#8FD1B6',
+            'light-secondary': '#9C431E',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#FD8D61',
+            'light-on-secondary-container': '#732601',
+            'light-tertiary': '#5F2924',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#7B3F39',
+            'light-on-tertiary-container': '#FFAFA6',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F9F9F7',
+            'light-on-background': '#1A1C1B',
+            'light-surface': '#F9F9F7',
+            'light-surface-dim': '#DADAD8',
+            'light-surface-bright': '#F9F9F7',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F4F4F2',
+            'light-surface-container': '#EEEEEC',
+            'light-surface-container-high': '#E8E8E6',
+            'light-surface-container-highest': '#E2E3E1',
+            'light-on-surface': '#1A1C1B',
+            'light-surface-variant': '#DBE5DE',
+            'light-on-surface-variant': '#404944',
+            'light-outline': '#707974',
+            'light-outline-variant': '#BFC9C2',
+            'light-inverse-surface': '#2F3130',
+            'light-inverse-on-surface': '#F1F1EF',
+            'light-inverse-primary': '#92D4B9',
+          },
+          borderRadius: {
+            'xs': '4px',
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'card-pad': '20px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Space Grotesk"', 'sans-serif'],
+            'headline': ['"Space Grotesk"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+            'surface-exit': '150ms',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;600&family=Space+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-surface-variant">
+  <div class="min-h-screen flex bg-light-surface">
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-60 shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between p-4 sticky top-0 h-screen overflow-y-auto">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Lockup -->
+        <div class="flex items-center gap-gutter-sm px-2 pt-1 cursor-pointer" onclick="switchView('overview')">
+          <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">domain</span>
+          </div>
+          <div>
+            <span class="font-headline text-title-lg text-light-on-surface block leading-tight">PropNest</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant block">Real Estate CRM</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="flex flex-col gap-1">
+          <button type="button" onclick="switchView('overview')" id="nav-overview" class="w-full flex items-center justify-between px-3 py-2 rounded-sm bg-light-surface-variant text-light-primary font-body text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">dashboard</span>
+              <span>Overview</span>
+            </span>
+          </button>
+
+          <button type="button" onclick="switchView('leads')" id="nav-leads" class="w-full flex items-center justify-between px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+              <span>Leads &amp; AI</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-surface-container-high text-light-on-surface tabular-nums">
+              <span class="font-body text-label-sm" id="badge-leads-count">48</span>
+            </span>
+          </button>
+
+          <button type="button" onclick="switchView('pipeline')" id="nav-pipeline" class="w-full flex items-center justify-between px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_kanban</span>
+              <span>Pipeline</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-surface-container-high text-light-on-surface tabular-nums">
+              <span class="font-body text-label-sm" id="badge-pipeline-count">28</span>
+            </span>
+          </button>
+
+          <button type="button" onclick="switchView('properties')" id="nav-properties" class="w-full flex items-center justify-between px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apartment</span>
+              <span>Properties</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-surface-container-high text-light-on-surface tabular-nums">
+              <span class="font-body text-label-sm">34</span>
+            </span>
+          </button>
+        </nav>
+
+        <!-- Dynamic Context Info in Sidebar -->
+        <div id="sidebar-context-section" class="pt-4 border-t border-light-outline-variant flex flex-col gap-1">
+          <!-- Populated per view -->
+        </div>
+      </div>
+
+      <!-- Bottom User & Guide -->
+      <div class="flex flex-col gap-gutter-sm pt-4 border-t border-light-outline-variant">
+        <button type="button" id="how-it-works-btn" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-sm transition-colors duration-state-change text-left">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+          <span>How it works</span>
+        </button>
+        <div class="flex items-center gap-gutter-sm px-2 py-2 rounded-sm bg-light-surface-container-low">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-label-md shrink-0" id="sidebar-avatar">VR</div>
+          <div class="min-w-0">
+            <span class="font-body text-label-md text-light-on-surface block truncate" id="sidebar-user-name">Vikramaditya Rao</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant block truncate" id="sidebar-user-role">Admin · Bengaluru</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Header -->
+      <header class="h-16 px-page-margin bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center justify-between gap-gutter-md shrink-0 sticky top-0 z-20">
+        <div class="flex items-baseline gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-light-on-surface" id="header-title">Overview</h1>
+          <span class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline" id="header-subtitle">Thursday, 17 Dec · Bengaluru Desk</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <!-- Role Switcher -->
+          <div role="group" aria-label="Switch role view" class="inline-flex items-center p-1 rounded-sm bg-light-surface-container border border-light-outline-variant">
+            <button type="button" id="role-admin-btn" onclick="setRole('admin')" class="px-3 py-1 rounded-xs bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change">
+              <span>Admin</span>
+            </button>
+            <button type="button" id="role-agent-btn" onclick="setRole('agent')" class="px-3 py-1 rounded-xs text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md transition-colors duration-state-change">
+              <span>Sales Agent</span>
+            </button>
+          </div>
+          <!-- Primary Global CTA -->
+          <button type="button" id="global-cta-btn" onclick="openAddLeadModal()" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" id="global-cta-icon" aria-hidden="true">add</span>
+            <span class="font-body text-label-lg" id="global-cta-label">Add lead</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div id="content-area" class="flex-1 min-w-0">
+        <!-- 1. OVERVIEW VIEW -->
+        <main id="view-overview" class="flex-1 p-page-margin max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+          <!-- Role Context Banner -->
+          <div id="role-banner" class="flex items-center justify-between px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">verified_user</span>
+              <span id="role-banner-text" class="font-body text-body-sm text-light-on-surface">Admin overview: showing all 4 sales agents, brokerage pipeline, and lead source ROI.</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Q4 FY26</span>
+          </div>
+
+          <!-- 6 Top KPI Cards -->
+          <section aria-label="Key metrics" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md items-stretch">
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-light-on-surface-variant">Total leads</span>
+                <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">person_add</span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" id="kpi-leads">142</p>
+                <p class="font-body text-body-sm text-success" id="kpi-leads-sub">+18 this week</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-light-on-surface-variant">Open pipeline</span>
+                <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">account_balance_wallet</span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" id="kpi-pipeline">₹24.8 Cr</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" id="kpi-pipeline-sub">28 active deals</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-light-on-surface-variant">Site visits</span>
+                <span class="material-symbols-outlined text-light-secondary text-[18px]" aria-hidden="true">location_on</span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" id="kpi-visits">19</p>
+                <p class="font-body text-body-sm text-warning" id="kpi-visits-sub">6 scheduled today</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-light-on-surface-variant">Negotiations</span>
+                <span class="material-symbols-outlined text-light-secondary text-[18px]" aria-hidden="true">handshake</span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" id="kpi-negotiations">8</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">₹9.4 Cr value</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-light-on-surface-variant">Closed deals</span>
+                <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">verified</span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" id="kpi-closed">11</p>
+                <p class="font-body text-body-sm text-success tabular-nums" id="kpi-closed-sub">₹12.6 Cr MTD</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-4 flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-label-md text-light-on-surface-variant">Listed properties</span>
+                <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">apartment</span>
+              </div>
+              <div>
+                <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">34</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">26 available now</p>
+              </div>
+            </article>
+          </section>
+
+          <!-- Middle Row: Pipeline Value by Stage + Lead Sources -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Pipeline Value by Stage -->
+            <article class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded p-card-pad flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-headline text-title-lg text-light-on-surface">Pipeline value by stage</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Active progression across New, Site Visit, Negotiation, and Closed</p>
+                </div>
+                <button type="button" onclick="switchView('pipeline')" class="font-body text-label-md text-light-primary hover:underline">Open board</button>
+              </header>
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-label-md text-light-on-surface">New Enquiries (12)</span>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹6.2 Cr</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                    <div class="h-full bg-light-outline rounded-full w-[48%]"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-label-md text-light-on-surface">Site Visit Scheduled / Done (8)</span>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹9.2 Cr</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                    <div class="h-full bg-light-secondary rounded-full w-[72%]"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-label-md text-light-on-surface">Negotiation (8)</span>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹9.4 Cr</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                    <div class="h-full bg-light-primary-container rounded-full w-[76%]"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-label-md text-light-on-surface">Closed Deals MTD (11)</span>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums">₹12.6 Cr</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                    <div class="h-full bg-light-primary rounded-full w-[92%]"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Lead Sources -->
+            <article class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded p-card-pad flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-headline text-title-lg text-light-on-surface">Lead sources</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Top converting channels this month</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm tabular-nums">7.8% conv.</span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between py-2 border-b border-light-outline-variant">
+                  <span class="font-body text-body-md text-light-on-surface">99acres</span>
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">46 leads</span>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums">32%</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-light-outline-variant">
+                  <span class="font-body text-body-md text-light-on-surface">MagicBricks</span>
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">34 leads</span>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums">24%</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-light-outline-variant">
+                  <span class="font-body text-body-md text-light-on-surface">WhatsApp Direct</span>
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">26 leads</span>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums">18%</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between py-2 border-b border-light-outline-variant">
+                  <span class="font-body text-body-md text-light-on-surface">Website &amp; Calls</span>
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">20 leads</span>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums">14%</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between pt-2">
+                  <span class="font-body text-body-md text-light-on-surface">Facebook &amp; Instagram</span>
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">16 leads</span>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums">12%</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Bottom Row: Follow-ups & Visits + Team Workload + Featured Properties -->
+          <section id="follow-ups" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Follow-ups & Visits -->
+            <article class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded p-card-pad flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-headline text-title-lg text-light-on-surface">Follow-ups &amp; site visits</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Today and tomorrow</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm tabular-nums">4 due today</span>
+              </header>
+              <div class="flex flex-col divide-y divide-light-outline-variant">
+                <div class="py-3 flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-body text-title-md text-light-on-surface block">Aarav Mehta · Site visit</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant block">Verandah Residences · 3 BHK · Indiranagar</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-secondary shrink-0 tabular-nums">Today, 4:00 PM</span>
+                </div>
+                <div class="py-3 flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-body text-title-md text-light-on-surface block">Sneha Iyer · Agreement date</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant block">Token &amp; KYC verification · The Palm Villas</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-primary shrink-0 tabular-nums">Today, 5:30 PM</span>
+                </div>
+                <div class="py-3 flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <span class="font-body text-title-md text-light-on-surface block">Kavita Rao · Follow-up call</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant block">Send revised payment schedule for Unit 804</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0 tabular-nums">18 Dec, 11:00 AM</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Team Workload -->
+            <article id="team-workload-card" class="lg:col-span-3 bg-light-surface-container-lowest border border-light-outline-variant rounded p-card-pad flex flex-col gap-gutter-md">
+              <header>
+                <h2 class="font-headline text-title-lg text-light-on-surface" id="workload-title">Team workload</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant" id="workload-subtitle">Leads handled &amp; closed deals</p>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-3 rounded-sm bg-light-surface-container-low flex items-center justify-between">
+                  <div>
+                    <span class="font-body text-label-md text-light-on-surface block">Ananya Deshmukh</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">38 leads · 4 closed</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-primary tabular-nums">₹4.8 Cr</span>
+                </div>
+                <div class="p-3 rounded-sm bg-light-surface-container-low flex items-center justify-between">
+                  <div>
+                    <span class="font-body text-label-md text-light-on-surface block">Kabir Sharma</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">31 leads · 3 closed</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-primary tabular-nums">₹3.9 Cr</span>
+                </div>
+                <div class="p-3 rounded-sm bg-light-surface-container-low flex items-center justify-between">
+                  <div>
+                    <span class="font-body text-label-md text-light-on-surface block">Priya Menon</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">27 leads · 2 closed</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-primary tabular-nums">₹2.4 Cr</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Featured Properties -->
+            <article class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded p-card-pad flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-headline text-title-lg text-light-on-surface">Featured properties</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">High-match inventory</p>
+                </div>
+                <button type="button" onclick="switchView('properties')" class="font-body text-label-md text-light-primary hover:underline">View all</button>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <div onclick="switchView('properties'); focusProperty('verandah');" class="flex items-center gap-gutter-md p-2 rounded-sm border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change cursor-pointer">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQOmretvvsaZ8l1Z1g4P6mP3iJCamOlZuVNTLRULFkFxheszbZgkKrBNs3AePhtW6KLiL8LqFieHnVjg4f3zb8Q_gW6NSO10mrgiaQyiph3XlzgmVzHjyvs5w3f7R2O3cVRe-DvYzE01Kq_hn2D9bc-_50GUQWG0S3WtgXTdLjExDUdQKiV8O7o2G5LE8qP_fPZhO8kqhJ0rO9qRLnA3erz5jEqgj-9dkfUWsQUB3AfnDkugKNKl78cY7rX5fMCvkNaw4" alt="Verandah Residences apartment facade" class="w-20 h-14 object-cover rounded-xs shrink-0">
+                  <div class="min-w-0 flex-1">
+                    <span class="font-body text-title-md text-light-on-surface block truncate">Verandah Residences</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant block truncate">Indiranagar · 3 BHK · 1,780 sq.ft.</span>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums">₹1.85 Cr · Available</span>
+                  </div>
+                </div>
+                <div onclick="switchView('properties'); focusProperty('emerald');" class="flex items-center gap-gutter-md p-2 rounded-sm border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change cursor-pointer">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaiSJbsoveAcslMwgxR4gT1chhynAKiteUITHNg3hctjkNoRYsFB0C8Yc_5H8uNKc8dOdET-HMKkEB4kT8oLzhhDJ9by6Hg3RzkIYGtEA2Wv21dLade-zr__qfNn5a_Hf_S2vPSMWorbdPLqihTAKdW7ya5RCZiAKKFuGqMK_y3XfrgSRBGKJIGTEHz4FjgRjtbpUxsmm55ReUYQhrBHckbXeKAYeXxW2lmmKxXwzLXxAOMxmxx3N7OwhqVh-9VNM" alt="Emerald Terraces landscaped courtyard" class="w-20 h-14 object-cover rounded-xs shrink-0">
+                  <div class="min-w-0 flex-1">
+                    <span class="font-body text-title-md text-light-on-surface block truncate">Emerald Terraces</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant block truncate">Koramangala · 3 BHK · 1,840 sq.ft.</span>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums">₹2.40 Cr · Available</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+        </main>
+
+        <!-- 2. LEADS & AI VIEW -->
+        <main id="view-leads" hidden class="flex-1 p-page-margin max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+          <!-- Toolbar: Search, Filters, Import CSV -->
+          <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <label class="relative flex items-center w-72">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-[18px] pointer-events-none" aria-hidden="true">search</span>
+                <input id="lead-search" type="search" placeholder="Search name, phone, locality..." oninput="filterLeads()" class="w-full pl-9 pr-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+              <select aria-label="Filter by source" id="source-filter" onchange="filterLeads()" class="px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+                <option value="all">All sources</option>
+                <option value="99acres">99acres</option>
+                <option value="MagicBricks">MagicBricks</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Website">Website</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Calls">Calls</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" onclick="openCsvModal()" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                <span class="font-body text-label-lg">Import CSV</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Master-Detail Split -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <!-- Leads Table -->
+            <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <tr>
+                      <th scope="col" class="px-4 py-3 font-body text-label-md text-light-on-surface-variant">Lead</th>
+                      <th scope="col" class="px-4 py-3 font-body text-label-md text-light-on-surface-variant">Requirement</th>
+                      <th scope="col" class="px-4 py-3 font-body text-label-md text-light-on-surface-variant">Budget</th>
+                      <th scope="col" class="px-4 py-3 font-body text-label-md text-light-on-surface-variant">Source</th>
+                      <th scope="col" class="px-4 py-3 font-body text-label-md text-light-on-surface-variant">Stage</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leads-tbody" class="divide-y divide-light-outline-variant">
+                    <!-- Populated dynamically via renderLeadsTable() -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right Inspector -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <!-- Lead Summary Card -->
+              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-card-pad flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div>
+                    <div class="flex items-center gap-gutter-sm">
+                      <h2 id="detail-name" class="font-headline text-headline-md text-light-on-surface">Aarav Mehta</h2>
+                      <span id="detail-stage" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm">Site Visit</span>
+                    </div>
+                    <p id="detail-meta" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">+91 98204 11290 · 99acres · Assigned to Ananya Deshmukh</p>
+                  </div>
+                  <button type="button" onclick="sendWhatsAppDirect()" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-md transition-colors duration-state-change shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat</span>
+                    <span>WhatsApp</span>
+                  </button>
+                </header>
+                <div class="grid grid-cols-2 gap-gutter-sm p-3 rounded-sm bg-light-surface-container-low">
+                  <div>
+                    <span class="font-body text-label-sm text-light-on-surface-variant block">Requirement</span>
+                    <span id="detail-req" class="font-body text-title-md text-light-on-surface">3 BHK · Indiranagar</span>
+                  </div>
+                  <div>
+                    <span class="font-body text-label-sm text-light-on-surface-variant block">Budget</span>
+                    <span id="detail-budget" class="font-headline text-title-md text-light-primary tabular-nums">₹1.85 Cr</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- AI Sales Assistant Card -->
+              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-card-pad flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-light-secondary text-[20px]" aria-hidden="true">auto_awesome</span>
+                    <h3 class="font-headline text-title-lg text-light-on-surface">AI Sales Assistant</h3>
+                  </div>
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Stage-aware</span>
+                </header>
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="p-3 rounded-sm bg-light-surface-container-low">
+                    <span class="font-body text-label-sm text-light-secondary block mb-0.5">How to approach</span>
+                    <p id="ai-approach" class="font-body text-body-sm text-light-on-surface">Aarav prefers East-facing Vaastu units with covered parking and quick Metro access. Emphasize Verandah Residences’ 1,780 sq.ft. corner layout.</p>
+                  </div>
+                  <div class="p-3 rounded-sm bg-light-surface-container-low">
+                    <span class="font-body text-label-sm text-light-primary block mb-0.5">Recommended next action</span>
+                    <p id="ai-action" class="font-body text-body-sm text-light-on-surface">Confirm today’s 4:00 PM site visit and share the floor plan PDF before 2:00 PM.</p>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ai-draft" class="font-body text-label-md text-light-on-surface">Draft WhatsApp message (editable)</label>
+                    <textarea id="ai-draft" rows="3" class="w-full p-3 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">Hi Aarav, looking forward to your 4:00 PM visit at Verandah Residences today. I’ve kept the East-facing 3 BHK (1,780 sq.ft.) floor plan ready for you—shall I share the Google Maps pin?</textarea>
+                    <div class="flex items-center justify-end gap-gutter-sm">
+                      <button type="button" onclick="sendAiDraft()" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-md transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>
+                        <span>Send on WhatsApp</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Matched Properties in Inspector -->
+              <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-card-pad flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between">
+                  <h3 class="font-headline text-title-md text-light-on-surface">Matched properties</h3>
+                  <button type="button" onclick="switchView('properties')" class="font-body text-label-sm text-light-primary hover:underline">All matches</button>
+                </header>
+                <div class="flex items-center justify-between gap-gutter-sm p-2.5 rounded-sm border border-light-outline-variant">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQOmretvvsaZ8l1Z1g4P6mP3iJCamOlZuVNTLRULFkFxheszbZgkKrBNs3AePhtW6KLiL8LqFieHnVjg4f3zb8Q_gW6NSO10mrgiaQyiph3XlzgmVzHjyvs5w3f7R2O3cVRe-DvYzE01Kq_hn2D9bc-_50GUQWG0S3WtgXTdLjExDUdQKiV8O7o2G5LE8qP_fPZhO8kqhJ0rO9qRLnA3erz5jEqgj-9dkfUWsQUB3AfnDkugKNKl78cY7rX5fMCvkNaw4" alt="Verandah Residences" class="w-14 h-10 object-cover rounded-xs shrink-0">
+                    <div class="min-w-0">
+                      <span class="font-body text-label-md text-light-on-surface block truncate">Verandah Residences</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant block truncate tabular-nums">3 BHK · ₹1.85 Cr</span>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm shrink-0">96% fit</span>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-sm p-2.5 rounded-sm border border-light-outline-variant">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaiSJbsoveAcslMwgxR4gT1chhynAKiteUITHNg3hctjkNoRYsFB0C8Yc_5H8uNKc8dOdET-HMKkEB4kT8oLzhhDJ9by6Hg3RzkIYGtEA2Wv21dLade-zr__qfNn5a_Hf_S2vPSMWorbdPLqihTAKdW7ya5RCZiAKKFuGqMK_y3XfrgSRBGKJIGTEHz4FjgRjtbpUxsmm55ReUYQhrBHckbXeKAYeXxW2lmmKxXwzLXxAOMxmxx3N7OwhqVh-9VNM" alt="Emerald Terraces" class="w-14 h-10 object-cover rounded-xs shrink-0">
+                    <div class="min-w-0">
+                      <span class="font-body text-label-md text-light-on-surface block truncate">Emerald Terraces</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant block truncate tabular-nums">3 BHK · ₹2.40 Cr</span>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-mono text-mono-sm shrink-0">82% fit</span>
+                </div>
+              </article>
+            </div>
+          </section>
+        </main>
+
+        <!-- 3. PIPELINE VIEW -->
+        <main id="view-pipeline" hidden class="flex-1 p-page-margin max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+          <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-start">
+            <!-- Stage 1: New -->
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-gutter-sm" data-stage-col="new">
+              <header class="flex items-center justify-between px-1 pb-2 border-b border-light-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 class="font-headline text-title-md text-light-on-surface">New</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-light-surface-container-high font-body text-label-sm tabular-nums" data-stage-count="new">2</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">₹2.30 Cr</span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm min-h-[140px]" data-stage-list="new">
+                <!-- Cards -->
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="font-body text-title-md text-light-on-surface">Vikramaditya Joshi</h3>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">2 BHK · HSR Layout</p>
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">₹95 L</span>
+                  </div>
+                  <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+                    <span class="font-body text-body-sm">WhatsApp · Priya M.</span>
+                  </div>
+                  <footer class="pt-2 border-t border-light-outline-variant">
+                    <button type="button" onclick="moveCard(this)" class="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-sm bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-on-surface font-body text-label-md transition-colors duration-state-change">
+                      <span>Move to Site Visit</span>
+                    </button>
+                  </footer>
+                </article>
+
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="font-body text-title-md text-light-on-surface">Neha Kapoor</h3>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">3 BHK · Sarjapur Road</p>
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">₹1.35 Cr</span>
+                  </div>
+                  <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+                    <span class="font-body text-body-sm">Facebook · Priya M.</span>
+                  </div>
+                  <footer class="pt-2 border-t border-light-outline-variant">
+                    <button type="button" onclick="moveCard(this)" class="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-sm bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-on-surface font-body text-label-md transition-colors duration-state-change">
+                      <span>Move to Site Visit</span>
+                    </button>
+                  </footer>
+                </article>
+              </div>
+            </div>
+
+            <!-- Stage 2: Site Visit -->
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-gutter-sm" data-stage-col="visit">
+              <header class="flex items-center justify-between px-1 pb-2 border-b border-light-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 class="font-headline text-title-md text-light-on-surface">Site Visit</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm tabular-nums" data-stage-count="visit">2</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">₹4.25 Cr</span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm min-h-[140px]" data-stage-list="visit">
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="font-body text-title-md text-light-on-surface">Aarav Mehta</h3>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">Verandah Residences · 3 BHK</p>
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">₹1.85 Cr</span>
+                  </div>
+                  <div class="flex items-center justify-between text-body-sm text-light-secondary">
+                    <span class="font-body text-body-sm">Visit: Today, 4:00 PM · Ananya D.</span>
+                  </div>
+                  <footer class="pt-2 border-t border-light-outline-variant">
+                    <button type="button" onclick="moveCard(this)" class="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-sm bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-on-surface font-body text-label-md transition-colors duration-state-change">
+                      <span>Move to Negotiation</span>
+                    </button>
+                  </footer>
+                </article>
+
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="font-body text-title-md text-light-on-surface">Kavita Rao</h3>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">Emerald Terraces · 3 BHK</p>
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">₹2.40 Cr</span>
+                  </div>
+                  <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+                    <span class="font-body text-body-sm">Visited · Follow-up 18 Dec</span>
+                  </div>
+                  <footer class="pt-2 border-t border-light-outline-variant">
+                    <button type="button" onclick="moveCard(this)" class="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-sm bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-on-surface font-body text-label-md transition-colors duration-state-change">
+                      <span>Move to Negotiation</span>
+                    </button>
+                  </footer>
+                </article>
+              </div>
+            </div>
+
+            <!-- Stage 3: Negotiation -->
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-gutter-sm" data-stage-col="negotiation">
+              <header class="flex items-center justify-between px-1 pb-2 border-b border-light-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 class="font-headline text-title-md text-light-on-surface">Negotiation</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm tabular-nums" data-stage-count="negotiation">2</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">₹7.70 Cr</span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm min-h-[140px]" data-stage-list="negotiation">
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="font-body text-title-md text-light-on-surface">Sneha Iyer</h3>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">The Palm Villas · Villa 14</p>
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">₹3.20 Cr</span>
+                  </div>
+                  <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+                    <span class="font-body text-body-sm">KYC &amp; Agreement · Kabir S.</span>
+                  </div>
+                  <footer class="pt-2 border-t border-light-outline-variant">
+                    <button type="button" onclick="moveCard(this)" class="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-md transition-colors duration-state-change">
+                      <span>Mark Closed</span>
+                    </button>
+                  </footer>
+                </article>
+
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="font-body text-title-md text-light-on-surface">Siddharth Verma</h3>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">Skyline Crest Penthouse</p>
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">₹4.50 Cr</span>
+                  </div>
+                  <div class="flex items-center justify-between text-body-sm text-light-on-surface-variant">
+                    <span class="font-body text-body-sm">POA Legal Review · Kabir S.</span>
+                  </div>
+                  <footer class="pt-2 border-t border-light-outline-variant">
+                    <button type="button" onclick="moveCard(this)" class="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-md transition-colors duration-state-change">
+                      <span>Mark Closed</span>
+                    </button>
+                  </footer>
+                </article>
+              </div>
+            </div>
+
+            <!-- Stage 4: Closed -->
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-gutter-sm" data-stage-col="closed">
+              <header class="flex items-center justify-between px-1 pb-2 border-b border-light-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 class="font-headline text-title-md text-light-on-surface">Closed</h2>
+                  <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm tabular-nums" data-stage-count="closed">1</span>
+                </div>
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">₹2.10 Cr</span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm min-h-[140px]" data-stage-list="closed">
+                <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3.5 flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <h3 class="font-body text-title-md text-light-on-surface">Meera &amp; Arjun Nair</h3>
+                      <p class="font-body text-body-sm text-light-on-surface-variant">Verandah Residences · Unit 901</p>
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">₹2.10 Cr</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Agreement signed</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant">Ananya D.</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- 4. PROPERTIES VIEW -->
+        <main id="view-properties" hidden class="flex-1 p-page-margin max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <!-- Left: Property Listings Grid -->
+            <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+              <!-- Property 1 -->
+              <article data-prop-card="verandah" class="h-full bg-light-surface-container-lowest border-2 border-light-primary rounded overflow-hidden flex flex-col justify-between transition-colors duration-state-change">
+                <div>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQOmretvvsaZ8l1Z1g4P6mP3iJCamOlZuVNTLRULFkFxheszbZgkKrBNs3AePhtW6KLiL8LqFieHnVjg4f3zb8Q_gW6NSO10mrgiaQyiph3XlzgmVzHjyvs5w3f7R2O3cVRe-DvYzE01Kq_hn2D9bc-_50GUQWG0S3WtgXTdLjExDUdQKiV8O7o2G5LE8qP_fPZhO8kqhJ0rO9qRLnA3erz5jEqgj-9dkfUWsQUB3AfnDkugKNKl78cY7rX5fMCvkNaw4" alt="Verandah Residences apartment exterior" class="w-full h-44 object-cover">
+                  <div class="p-card-pad flex flex-col gap-gutter-sm">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <h2 class="font-headline text-title-lg text-light-on-surface">Verandah Residences · 1102</h2>
+                        <p class="font-body text-body-sm text-light-on-surface-variant">Indiranagar, Bengaluru</p>
+                      </div>
+                      <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm shrink-0">Available</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+                      <span class="font-body text-body-md text-light-on-surface-variant">3 BHK · 1,780 sq.ft.</span>
+                      <span class="font-headline text-title-lg text-light-primary tabular-nums">₹1.85 Cr</span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-card-pad pb-card-pad flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-primary">3 matched buyers</span>
+                  <button type="button" onclick="focusProperty('verandah')" class="px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                    <span>View matches</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Property 2 -->
+              <article data-prop-card="emerald" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col justify-between transition-colors duration-state-change">
+                <div>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaiSJbsoveAcslMwgxR4gT1chhynAKiteUITHNg3hctjkNoRYsFB0C8Yc_5H8uNKc8dOdET-HMKkEB4kT8oLzhhDJ9by6Hg3RzkIYGtEA2Wv21dLade-zr__qfNn5a_Hf_S2vPSMWorbdPLqihTAKdW7ya5RCZiAKKFuGqMK_y3XfrgSRBGKJIGTEHz4FjgRjtbpUxsmm55ReUYQhrBHckbXeKAYeXxW2lmmKxXwzLXxAOMxmxx3N7OwhqVh-9VNM" alt="Emerald Terraces courtyard" class="w-full h-44 object-cover">
+                  <div class="p-card-pad flex flex-col gap-gutter-sm">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <h2 class="font-headline text-title-lg text-light-on-surface">Emerald Terraces · 804</h2>
+                        <p class="font-body text-body-sm text-light-on-surface-variant">Koramangala 4th Block</p>
+                      </div>
+                      <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm shrink-0">Available</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+                      <span class="font-body text-body-md text-light-on-surface-variant">3 BHK · 1,840 sq.ft.</span>
+                      <span class="font-headline text-title-lg text-light-primary tabular-nums">₹2.40 Cr</span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-card-pad pb-card-pad flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">2 matched buyers</span>
+                  <button type="button" onclick="focusProperty('emerald')" class="px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md hover:border-light-primary transition-colors duration-state-change">
+                    <span>View matches</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Property 3 -->
+              <article data-prop-card="palm" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col justify-between transition-colors duration-state-change">
+                <div>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsMDryXZxfDVtBgM6L2Jb4v6Rg76lcpU5uKU0mtQidd9SWT2havHYCXK-CfHDBgcLbyTrOTasLXcEBrcouGvU3evZq8YyLZjM5iJcGXMrNW_mTLyZHWeWSzDThO6v0-YPrFy_woa7n1cUTumHVD66gVyEyKZJf42hr1Zx3QqkQ6VL1Di5mYp9LLWMPk_TtGqOPhS3-tRiIUt2kmfVinFglYHuvnuqfkX_jmTAmZTJHVQ2tx-ys4wY7N-8" alt="The Palm Villas exterior" class="w-full h-44 object-cover">
+                  <div class="p-card-pad flex flex-col gap-gutter-sm">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <h2 class="font-headline text-title-lg text-light-on-surface">The Palm Villas · Villa 14</h2>
+                        <p class="font-body text-body-sm text-light-on-surface-variant">Whitefield, Bengaluru</p>
+                      </div>
+                      <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm shrink-0">Reserved</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+                      <span class="font-body text-body-md text-light-on-surface-variant">4 BHK Villa · 3,150 sq.ft.</span>
+                      <span class="font-headline text-title-lg text-light-primary tabular-nums">₹3.20 Cr</span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-card-pad pb-card-pad flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">1 active negotiation</span>
+                  <button type="button" onclick="focusProperty('palm')" class="px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md hover:border-light-primary transition-colors duration-state-change">
+                    <span>View matches</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- Property 4 -->
+              <article data-prop-card="skyline" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden flex flex-col justify-between transition-colors duration-state-change">
+                <div>
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCJ76p0AlLwBK6Gpm-A1jx8I-nC5db9FQT07_uOGuBs6gpsxEhcyzGZDQlSxRPNHVIW3nT8zJc3i6NGJs9zttW6Sbr0QAaw-lwQoZ4BUrklknL7zPoa5irP1fz2bonw5TbYL_UCO7hv1BcO3-Il5cOtMaZwQGFwa-NwcEvPqgzZc0g_08uQjIQJjhFMarig6pA-f43Ce08MmfW_NRYXvWPJbieyj-fQCcTYh28xorUyCp2NpmS6AmNseQUsWUX4C5T1" alt="Skyline Crest Penthouse interior" class="w-full h-44 object-cover">
+                  <div class="p-card-pad flex flex-col gap-gutter-sm">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <h2 class="font-headline text-title-lg text-light-on-surface">Skyline Crest Penthouse</h2>
+                        <p class="font-body text-body-sm text-light-on-surface-variant">Sadashivanagar, Bengaluru</p>
+                      </div>
+                      <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm shrink-0">Available</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+                      <span class="font-body text-body-md text-light-on-surface-variant">4 BHK · 4,100 sq.ft.</span>
+                      <span class="font-headline text-title-lg text-light-primary tabular-nums">₹4.50 Cr</span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="px-card-pad pb-card-pad flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">2 matched buyers</span>
+                  <button type="button" onclick="focusProperty('skyline')" class="px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md hover:border-light-primary transition-colors duration-state-change">
+                    <span>View matches</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+
+            <!-- Right: Buyer Matching & Bulk Alert Panel -->
+            <aside class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded p-card-pad flex flex-col gap-gutter-md sticky top-20">
+              <header class="pb-3 border-b border-light-outline-variant">
+                <span class="font-body text-label-sm text-light-secondary block">Buyer matching</span>
+                <h2 id="match-prop-title" class="font-headline text-title-lg text-light-on-surface">Verandah Residences · 1102</h2>
+                <p id="match-prop-sub" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">3 BHK · Indiranagar · ₹1.85 Cr</p>
+              </header>
+
+              <div id="matched-buyers-list" class="flex flex-col gap-gutter-sm">
+                <!-- Injected via focusProperty() -->
+              </div>
+
+              <!-- Bulk Alert Composer -->
+              <div class="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
+                <span class="font-body text-label-md text-light-on-surface">Bulk listing alert (WhatsApp / SMS / Email)</span>
+                <textarea id="bulk-alert-text" rows="2" class="w-full p-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">New 3 BHK available at Verandah Residences, Indiranagar (₹1.85 Cr). Reply VISIT to book a private tour.</textarea>
+                <button type="button" id="bulk-alert-btn" onclick="sendBulkAlert()" class="w-full py-2 rounded-sm bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-md transition-colors duration-state-change">
+                  <span id="bulk-alert-label">Send alert to 3 matched buyers</span>
+                </button>
+              </div>
+            </aside>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- How it works modal -->
+  <div id="how-it-works-modal" hidden class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-lg w-full p-card-pad flex flex-col gap-gutter-md shadow-xl">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface">How PropNest works</h2>
+        <button type="button" onclick="closeHowModal()" aria-label="Close guide" class="w-8 h-8 rounded-sm border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <ol class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant list-decimal pl-5">
+        <li>Capture enquiries from 99acres, MagicBricks, WhatsApp, or CSV import in <strong class="text-light-on-surface">Leads &amp; AI</strong>.</li>
+        <li>Review AI approach tips, match properties to buyer budget, and send personalised WhatsApp drafts.</li>
+        <li>Move deals across <strong class="text-light-on-surface">New → Site Visit → Negotiation → Closed</strong> on the Pipeline board.</li>
+        <li>Use the <strong class="text-light-on-surface">Admin / Sales Agent</strong> switcher in the header to toggle team-wide vs. personal views.</li>
+      </ol>
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closeHowModal()" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import CSV Modal -->
+  <div id="csv-modal" hidden class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-md w-full p-card-pad flex flex-col gap-gutter-md shadow-xl">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Import leads from CSV</h2>
+        <button type="button" onclick="closeCsvModal()" aria-label="Close modal" class="w-8 h-8 rounded-sm border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-sm text-light-on-surface-variant">Expected columns: <span class="font-mono text-mono-sm">name, phone, requirement, budget, source</span></p>
+      <div class="p-6 rounded-sm border border-dashed border-light-outline bg-light-surface-container-low text-center cursor-pointer hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined text-light-primary text-[28px] mb-1" aria-hidden="true">upload_file</span>
+        <p class="font-body text-body-md text-light-on-surface">Drop CSV file here or browse</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant mt-1">UTF-8 .csv files up to 10MB</p>
+      </div>
+      <div class="flex justify-end gap-gutter-sm">
+        <button type="button" onclick="closeCsvModal()" class="px-3 py-2 rounded-sm border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Cancel</button>
+        <button type="button" onclick="confirmImportCsv()" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">Import 14 leads</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Lead Modal -->
+  <div id="add-lead-modal" hidden class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md max-w-lg w-full p-card-pad flex flex-col gap-gutter-md shadow-xl">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Add New Lead</h2>
+        <button type="button" onclick="closeAddLeadModal()" aria-label="Close modal" class="w-8 h-8 rounded-sm border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <form id="add-lead-form" onsubmit="submitNewLead(event)" class="flex flex-col gap-gutter-sm">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div>
+            <label class="font-body text-label-sm text-light-on-surface block mb-1">Full Name</label>
+            <input type="text" id="new-lead-name" required placeholder="e.g. Rahul Sharma" class="w-full px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:outline-none">
+          </div>
+          <div>
+            <label class="font-body text-label-sm text-light-on-surface block mb-1">Phone Number</label>
+            <input type="tel" id="new-lead-phone" required placeholder="+91 98765 43210" class="w-full px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:outline-none">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div>
+            <label class="font-body text-label-sm text-light-on-surface block mb-1">Requirement &amp; Locality</label>
+            <input type="text" id="new-lead-req" required placeholder="e.g. 3 BHK · Indiranagar" class="w-full px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:outline-none">
+          </div>
+          <div>
+            <label class="font-body text-label-sm text-light-on-surface block mb-1">Budget</label>
+            <input type="text" id="new-lead-budget" required placeholder="e.g. ₹2.10 Cr" class="w-full px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:outline-none">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div>
+            <label class="font-body text-label-sm text-light-on-surface block mb-1">Lead Source</label>
+            <select id="new-lead-source" class="w-full px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:outline-none">
+              <option value="99acres">99acres</option>
+              <option value="MagicBricks">MagicBricks</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Website">Website</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Calls">Direct Call</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-body text-label-sm text-light-on-surface block mb-1">Assigned Agent</label>
+            <select id="new-lead-agent" class="w-full px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:outline-none">
+              <option value="Ananya Deshmukh">Ananya Deshmukh</option>
+              <option value="Kabir Sharma">Kabir Sharma</option>
+              <option value="Priya Menon">Priya Menon</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="font-body text-label-sm text-light-on-surface block mb-1">Buyer Notes / Preferences</label>
+          <textarea id="new-lead-notes" rows="2" placeholder="e.g. East facing Vaastu preferred, looking for immediate move-in." class="w-full p-2.5 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:border-light-primary focus:outline-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-gutter-sm pt-2">
+          <button type="button" onclick="closeAddLeadModal()" class="px-3 py-2 rounded-sm border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container-low">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">Save &amp; Generate AI Approach</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-200 pointer-events-none flex items-center gap-2 bg-light-on-surface text-light-surface px-4 py-3 rounded-md shadow-lg font-body text-body-md">
+    <span class="material-symbols-outlined text-success-container text-[20px]" aria-hidden="true">check_circle</span>
+    <span id="toast-message">Action completed successfully</span>
+  </div>
+
+  <script>
+    // App State
+    let currentView = 'overview';
+    let currentRole = 'admin'; // 'admin' or 'agent'
+    let selectedLeadId = 'aarav';
+    let selectedPropId = 'verandah';
+
+    const leadsData = {
+      aarav: {
+        id: 'aarav',
+        name: 'Aarav Mehta',
+        phone: '+91 98204 11290',
+        stage: 'Site Visit',
+        meta: '+91 98204 11290 · 99acres · Assigned to Ananya Deshmukh',
+        req: '3 BHK · Indiranagar',
+        budget: '₹1.85 Cr',
+        source: '99acres',
+        approach: 'Aarav prefers East-facing Vaastu units with covered parking and quick Metro access. Emphasize Verandah Residences’ 1,780 sq.ft. corner layout.',
+        action: 'Confirm today’s 4:00 PM site visit and share the floor plan PDF before 2:00 PM.',
+        draft: 'Hi Aarav, looking forward to your 4:00 PM visit at Verandah Residences today. I’ve kept the East-facing 3 BHK (1,780 sq.ft.) floor plan ready for you—shall I share the Google Maps pin?'
+      },
+      sneha: {
+        id: 'sneha',
+        name: 'Sneha Iyer',
+        phone: '+91 99001 44821',
+        stage: 'Negotiation',
+        meta: '+91 99001 44821 · MagicBricks · Assigned to Kabir Sharma',
+        req: '4 BHK Villa · Whitefield',
+        budget: '₹3.20 Cr',
+        source: 'MagicBricks',
+        approach: 'Sneha is comparing The Palm Villas with a resale villa nearby. Highlight the builder’s 2-year maintenance waiver and RERA OC readiness.',
+        action: 'Finalize token amount and verify KYC documents by 5:30 PM today.',
+        draft: 'Hi Sneha, I’ve got approval on the ₹4L club-membership waiver for Villa 14 at The Palm Villas. Let’s connect at 5:30 PM to review the agreement draft.'
+      },
+      vikram: {
+        id: 'vikram',
+        name: 'Vikramaditya Joshi',
+        phone: '+91 97412 88310',
+        stage: 'New',
+        meta: '+91 97412 88310 · WhatsApp · Assigned to Priya Menon',
+        req: '2 BHK · HSR Layout',
+        budget: '₹95 L',
+        source: 'WhatsApp',
+        approach: 'First-time buyer seeking home loan pre-approval support and ready-to-move options under ₹1 Cr.',
+        action: 'Call within 15 minutes to qualify move-in timeline and share 2 shortlisted HSR flats.',
+        draft: 'Hi Vikramaditya, thanks for messaging PropNest on WhatsApp! We have two ready 2 BHKs in HSR Sector 2 under ₹95L. Are you free for a quick 5-min call at 3:00 PM?'
+      },
+      kavita: {
+        id: 'kavita',
+        name: 'Kavita Rao',
+        phone: '+91 98450 22914',
+        stage: 'Site Visit',
+        meta: '+91 98450 22914 · Website · Assigned to Ananya Deshmukh',
+        req: '3 BHK · Koramangala',
+        budget: '₹2.40 Cr',
+        source: 'Website',
+        approach: 'Upgrading family focused on quiet courtyard views and proximity to international schools.',
+        action: 'Send revised payment schedule for Emerald Terraces Unit 804.',
+        draft: 'Hi Kavita, sharing the milestone-linked payment schedule for Emerald Terraces Unit 804 as discussed. Let me know if you’d like a second walkthrough this weekend.'
+      },
+      siddharth: {
+        id: 'siddharth',
+        name: 'Siddharth Verma',
+        phone: '+91 96112 77409',
+        stage: 'Negotiation',
+        meta: '+91 96112 77409 · Instagram · Assigned to Kabir Sharma',
+        req: '4 BHK Penthouse · Sadashivanagar',
+        budget: '₹4.50 Cr',
+        source: 'Instagram',
+        approach: 'NRI investor prioritizing private terrace area and rental yield benchmarks.',
+        action: 'Schedule video call with legal team for POA and agreement review.',
+        draft: 'Hi Siddharth, the Skyline Crest Penthouse terrace measurements and rental yield sheet are ready. Shall we set up a 6:00 PM IST call with our legal desk?'
+      },
+      neha: {
+        id: 'neha',
+        name: 'Neha Kapoor',
+        phone: '+91 98860 33192',
+        stage: 'New',
+        meta: '+91 98860 33192 · Facebook · Assigned to Priya Menon',
+        req: '3 BHK · Sarjapur Road',
+        budget: '₹1.35 Cr',
+        source: 'Facebook',
+        approach: 'Enquired from Facebook carousel ad; works near Outer Ring Road tech corridor.',
+        action: 'Send 3 BHK availability brochure and book Saturday morning site visit.',
+        draft: 'Hi Neha, thanks for your enquiry on our Sarjapur Road 3 BHK residences! Would Saturday 10:30 AM work for a guided tour?'
+      }
+    };
+
+    const propData = {
+      verandah: {
+        id: 'verandah',
+        title: 'Verandah Residences · 1102',
+        sub: '3 BHK · Indiranagar · ₹1.85 Cr',
+        alertDefault: 'New 3 BHK available at Verandah Residences, Indiranagar (₹1.85 Cr). Reply VISIT to book a private tour.',
+        buyers: [
+          { name: 'Aarav Mehta', fit: '96% fit', budget: '₹1.85 Cr', stage: 'Site Visit', highFit: true },
+          { name: 'Kavita Rao', fit: '88% fit', budget: '₹2.40 Cr', stage: 'Site Visit', highFit: false },
+          { name: 'Neha Kapoor', fit: '81% fit', budget: '₹1.35 Cr', stage: 'New', highFit: false }
+        ]
+      },
+      emerald: {
+        id: 'emerald',
+        title: 'Emerald Terraces · 804',
+        sub: '3 BHK · Koramangala 4th Block · ₹2.40 Cr',
+        alertDefault: 'Luxury 3 BHK at Emerald Terraces Koramangala (₹2.40 Cr) open for exclusive walkthrough. Reply TOUR to reserve.',
+        buyers: [
+          { name: 'Kavita Rao', fit: '94% fit', budget: '₹2.40 Cr', stage: 'Site Visit', highFit: true },
+          { name: 'Aarav Mehta', fit: '82% fit', budget: '₹1.85 Cr', stage: 'Site Visit', highFit: false }
+        ]
+      },
+      palm: {
+        id: 'palm',
+        title: 'The Palm Villas · Villa 14',
+        sub: '4 BHK Villa · Whitefield · ₹3.20 Cr',
+        alertDefault: 'Exclusive 4 BHK gated villa at The Palm Villas Whitefield (₹3.20 Cr). Only 2 units remaining.',
+        buyers: [
+          { name: 'Sneha Iyer', fit: '98% fit', budget: '₹3.20 Cr', stage: 'Negotiation', highFit: true },
+          { name: 'Siddharth Verma', fit: '78% fit', budget: '₹4.50 Cr', stage: 'Negotiation', highFit: false }
+        ]
+      },
+      skyline: {
+        id: 'skyline',
+        title: 'Skyline Crest Penthouse',
+        sub: '4 BHK · Sadashivanagar · ₹4.50 Cr',
+        alertDefault: 'Skyline Crest Penthouse in Sadashivanagar (4,100 sq.ft., private terrace). Private inspections available this week.',
+        buyers: [
+          { name: 'Siddharth Verma', fit: '97% fit', budget: '₹4.50 Cr', stage: 'Negotiation', highFit: true },
+          { name: 'Sneha Iyer', fit: '84% fit', budget: '₹3.20 Cr', stage: 'Negotiation', highFit: false }
+        ]
+      }
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 3000);
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      const views = ['overview', 'leads', 'pipeline', 'properties'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        const nav = document.getElementById(`nav-${v}`);
+        if (el) el.hidden = (v !== viewName);
+        if (nav) {
+          if (v === viewName) {
+            nav.className = 'w-full flex items-center justify-between px-3 py-2 rounded-sm bg-light-surface-variant text-light-primary font-body text-label-lg transition-colors duration-state-change';
+            const icon = nav.querySelector('.material-symbols-outlined');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+          } else {
+            nav.className = 'w-full flex items-center justify-between px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change';
+            const icon = nav.querySelector('.material-symbols-outlined');
+            if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+          }
+        }
+      });
+
+      // Update Header Titles and CTA
+      const headerTitle = document.getElementById('header-title');
+      const headerSubtitle = document.getElementById('header-subtitle');
+      const ctaBtn = document.getElementById('global-cta-btn');
+      const ctaIcon = document.getElementById('global-cta-icon');
+      const ctaLabel = document.getElementById('global-cta-label');
+
+      if (viewName === 'overview') {
+        headerTitle.textContent = 'Overview';
+        headerSubtitle.textContent = 'Thursday, 17 Dec · Bengaluru Desk';
+        ctaIcon.textContent = 'add';
+        ctaLabel.textContent = 'Add lead';
+        ctaBtn.onclick = openAddLeadModal;
+        renderSidebarContext('overview');
+      } else if (viewName === 'leads') {
+        headerTitle.textContent = 'Leads & AI Assistant';
+        headerSubtitle.textContent = '48 active enquiries';
+        ctaIcon.textContent = 'add';
+        ctaLabel.textContent = 'Add lead';
+        ctaBtn.onclick = openAddLeadModal;
+        renderSidebarContext('leads');
+        renderLeadsTable();
+      } else if (viewName === 'pipeline') {
+        headerTitle.textContent = 'Sales Pipeline';
+        headerSubtitle.textContent = '4 stages · Click “Move to next stage” to advance a deal';
+        ctaIcon.textContent = 'add';
+        ctaLabel.textContent = 'Add lead';
+        ctaBtn.onclick = openAddLeadModal;
+        renderSidebarContext('pipeline');
+      } else if (viewName === 'properties') {
+        headerTitle.textContent = 'Properties & Matching';
+        headerSubtitle.textContent = 'Match inventory to buyer budgets & send listing alerts';
+        ctaIcon.textContent = 'campaign';
+        ctaLabel.textContent = 'Send listing alert';
+        ctaBtn.onclick = sendBulkAlert;
+        renderSidebarContext('properties');
+        focusProperty(selectedPropId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSidebarContext(view) {
+      const el = document.getElementById('sidebar-context-section');
+      if (view === 'overview') {
+        el.innerHTML = `
+          <span class="px-3 pb-1 font-body text-label-sm text-light-on-surface-variant">Operations</span>
+          <button type="button" onclick="scrollToElement('follow-ups')" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors text-left w-full">
+            <span class="material-symbols-outlined text-[18px]">event_upcoming</span>
+            <span>Follow-ups &amp; Visits</span>
+          </button>
+          <button type="button" onclick="scrollToElement('team-workload-card')" class="flex items-center gap-gutter-sm px-3 py-2 rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-body-md transition-colors text-left w-full">
+            <span class="material-symbols-outlined text-[18px]">analytics</span>
+            <span>Reports &amp; Team</span>
+          </button>
+        `;
+      } else if (view === 'leads') {
+        el.innerHTML = `
+          <span class="px-3 pb-1 font-body text-label-sm text-light-on-surface-variant">Capture channels</span>
+          <div class="px-3 py-1.5 flex items-center justify-between font-body text-body-sm text-light-on-surface-variant">
+            <span>99acres · MagicBricks</span>
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+          </div>
+          <div class="px-3 py-1.5 flex items-center justify-between font-body text-body-sm text-light-on-surface-variant">
+            <span>WhatsApp · Calls · Web</span>
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+          </div>
+          <div class="px-3 py-1.5 flex items-center justify-between font-body text-body-sm text-light-on-surface-variant">
+            <span>Facebook · Instagram</span>
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+          </div>
+        `;
+      } else if (view === 'pipeline') {
+        el.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs px-3">
+            <span class="font-body text-label-sm text-light-on-surface-variant">Open pipeline</span>
+            <span class="font-headline text-headline-md text-light-primary tabular-nums">₹24.8 Cr</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Expected comm. ₹49.6 L</span>
+          </div>
+        `;
+      } else if (view === 'properties') {
+        el.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs px-3">
+            <span class="font-body text-label-sm text-light-on-surface-variant">Inventory status</span>
+            <span class="font-body text-body-sm text-light-on-surface tabular-nums">26 Available · 5 Reserved · 3 Sold</span>
+          </div>
+        `;
+      }
+    }
+
+    function scrollToElement(id) {
+      if (currentView !== 'overview') {
+        switchView('overview');
+      }
+      setTimeout(() => {
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }, 50);
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      const adminBtn = document.getElementById('role-admin-btn');
+      const agentBtn = document.getElementById('role-agent-btn');
+      const bannerText = document.getElementById('role-banner-text');
+      const userName = document.getElementById('sidebar-user-name');
+      const userRole = document.getElementById('sidebar-user-role');
+      const avatar = document.getElementById('sidebar-avatar');
+      const workloadTitle = document.getElementById('workload-title');
+      const kpiLeads = document.getElementById('kpi-leads');
+      const kpiPipeline = document.getElementById('kpi-pipeline');
+
+      if (role === 'agent') {
+        adminBtn.className = 'px-3 py-1 rounded-xs text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md transition-colors duration-state-change';
+        agentBtn.className = 'px-3 py-1 rounded-xs bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change';
+        bannerText.textContent = 'Sales Agent view (Ananya Deshmukh): showing your 38 assigned leads, today’s site visits, and personal targets.';
+        userName.textContent = 'Ananya Deshmukh';
+        userRole.textContent = 'Sales Agent · Indiranagar';
+        avatar.textContent = 'AD';
+        if (workloadTitle) workloadTitle.textContent = 'Agent leaderboard';
+        if (kpiLeads) kpiLeads.textContent = '38';
+        if (kpiPipeline) kpiPipeline.textContent = '₹8.4 Cr';
+        showToast('Switched to Sales Agent view (Ananya Deshmukh)');
+      } else {
+        adminBtn.className = 'px-3 py-1 rounded-xs bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change';
+        agentBtn.className = 'px-3 py-1 rounded-xs text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md transition-colors duration-state-change';
+        bannerText.textContent = 'Admin overview: showing all 4 sales agents, brokerage pipeline, and lead source ROI.';
+        userName.textContent = 'Vikramaditya Rao';
+        userRole.textContent = 'Admin · Bengaluru';
+        avatar.textContent = 'VR';
+        if (workloadTitle) workloadTitle.textContent = 'Team workload';
+        if (kpiLeads) kpiLeads.textContent = '142';
+        if (kpiPipeline) kpiPipeline.textContent = '₹24.8 Cr';
+        showToast('Switched to Brokerage Admin view');
+      }
+    }
+
+    // Leads Table Rendering & Filtering
+    function renderLeadsTable() {
+      const tbody = document.getElementById('leads-tbody');
+      if (!tbody) return;
+      const searchVal = (document.getElementById('lead-search')?.value || '').toLowerCase().trim();
+      const sourceVal = document.getElementById('source-filter')?.value || 'all';
+
+      const filtered = Object.values(leadsData).filter(lead => {
+        const matchesSource = (sourceVal === 'all') || (lead.source === sourceVal);
+        const matchesSearch = !searchVal ||
+          lead.name.toLowerCase().includes(searchVal) ||
+          lead.phone.includes(searchVal) ||
+          lead.req.toLowerCase().includes(searchVal);
+        return matchesSource && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="px-4 py-8 text-center text-light-on-surface-variant font-body text-body-md">
+              No matching leads found for "${searchVal}".
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(lead => {
+        const isSelected = lead.id === selectedLeadId;
+        const stageColor = lead.stage === 'New'
+          ? 'bg-light-surface-variant text-light-on-surface-variant'
+          : lead.stage === 'Closed'
+            ? 'bg-success-container text-on-success-container'
+            : 'bg-warning-container text-on-warning-container';
+
+        return `
+          <tr onclick="selectLead('${lead.id}')" class="${isSelected ? 'bg-light-surface-variant/40' : ''} hover:bg-light-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <td class="px-4 py-3.5">
+              <span class="font-body text-title-md text-light-on-surface block">${lead.name}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${lead.phone}</span>
+            </td>
+            <td class="px-4 py-3.5"><span class="font-body text-body-md text-light-on-surface">${lead.req}</span></td>
+            <td class="px-4 py-3.5"><span class="font-body text-body-md text-light-on-surface tabular-nums">${lead.budget}</span></td>
+            <td class="px-4 py-3.5"><span class="font-body text-body-sm text-light-on-surface-variant">${lead.source}</span></td>
+            <td class="px-4 py-3.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full ${stageColor} font-body text-label-sm">${lead.stage}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterLeads() {
+      renderLeadsTable();
+    }
+
+    function selectLead(id) {
+      selectedLeadId = id;
+      renderLeadsTable();
+      const lead = leadsData[id];
+      if (!lead) return;
+
+      document.getElementById('detail-name').textContent = lead.name;
+      document.getElementById('detail-stage').textContent = lead.stage;
+      document.getElementById('detail-meta').textContent = lead.meta;
+      document.getElementById('detail-req').textContent = lead.req;
+      document.getElementById('detail-budget').textContent = lead.budget;
+      document.getElementById('ai-approach').textContent = lead.approach;
+      document.getElementById('ai-action').textContent = lead.action;
+      document.getElementById('ai-draft').value = lead.draft;
+    }
+
+    function sendAiDraft() {
+      const lead = leadsData[selectedLeadId];
+      const text = document.getElementById('ai-draft').value;
+      showToast(`Draft sent to ${lead ? lead.name : 'lead'} via WhatsApp!`);
+    }
+
+    function sendWhatsAppDirect() {
+      const lead = leadsData[selectedLeadId];
+      showToast(`Opening WhatsApp chat with ${lead ? lead.name : 'lead'}...`);
+    }
+
+    // Properties Focus
+    function focusProperty(id) {
+      selectedPropId = id;
+      const prop = propData[id];
+      if (!prop) return;
+
+      document.getElementById('match-prop-title').textContent = prop.title;
+      document.getElementById('match-prop-sub').textContent = prop.sub;
+      document.getElementById('bulk-alert-text').value = prop.alertDefault;
+      document.getElementById('bulk-alert-label').textContent = `Send alert to ${prop.buyers.length} matched buyers`;
+
+      // Highlight card
+      document.querySelectorAll('[data-prop-card]').forEach(card => {
+        const isCurrent = card.getAttribute('data-prop-card') === id;
+        if (isCurrent) {
+          card.classList.remove('border-light-outline-variant');
+          card.classList.add('border-2', 'border-light-primary');
+        } else {
+          card.classList.remove('border-2', 'border-light-primary');
+          card.classList.add('border', 'border-light-outline-variant');
+        }
+      });
+
+      // Render buyers list
+      const buyersList = document.getElementById('matched-buyers-list');
+      buyersList.innerHTML = prop.buyers.map(b => {
+        const badgeClass = b.highFit
+          ? 'bg-success-container text-on-success-container'
+          : 'bg-light-surface-variant text-light-on-surface-variant';
+        return `
+          <div class="p-3 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-title-md text-light-on-surface">${b.name}</span>
+              <span class="px-2 py-0.5 rounded-full ${badgeClass} font-mono text-mono-sm">${b.fit}</span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Budget: ${b.budget} · Stage: ${b.stage}</span>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="sendAlertToBuyer('${b.name}', '${prop.title}')" class="flex-1 px-2.5 py-1.5 rounded-sm ${b.highFit ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface'} font-body text-label-sm hover:opacity-90 transition-opacity">
+                Send WhatsApp alert
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function sendAlertToBuyer(buyerName, propTitle) {
+      showToast(`Listing alert sent to ${buyerName} for ${propTitle}!`);
+    }
+
+    function sendBulkAlert() {
+      const prop = propData[selectedPropId];
+      const count = prop ? prop.buyers.length : 3;
+      showToast(`Bulk alert dispatched to ${count} matched buyers!`);
+    }
+
+    // Pipeline Move Card
+    const stageOrder = ['new', 'visit', 'negotiation', 'closed'];
+    const nextLabel = { new: 'Move to Site Visit', visit: 'Move to Negotiation', negotiation: 'Mark Closed' };
+
+    function moveCard(btn) {
+      const card = btn.closest('article');
+      const col = btn.closest('[data-stage-col]');
+      const currentStage = col.getAttribute('data-stage-col');
+      const idx = stageOrder.indexOf(currentStage);
+      if (idx === -1 || idx >= stageOrder.length - 1) return;
+      const nextStage = stageOrder[idx + 1];
+      const targetList = document.querySelector(`[data-stage-list="${nextStage}"]`);
+      if (!targetList) return;
+
+      if (nextStage === 'closed') {
+        btn.closest('footer').innerHTML = '<span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Agreement signed</span>';
+      } else {
+        btn.querySelector('span').textContent = nextLabel[nextStage];
+      }
+      targetList.prepend(card);
+
+      // Update counters
+      stageOrder.forEach(s => {
+        const list = document.querySelector(`[data-stage-list="${s}"]`);
+        const count = document.querySelector(`[data-stage-count="${s}"]`);
+        if (list && count) count.textContent = String(list.children.length);
+      });
+      showToast(`Deal advanced to ${nextStage.toUpperCase()} stage!`);
+    }
+
+    // Modals
+    function openHowModal() { document.getElementById('how-it-works-modal').hidden = false; }
+    function closeHowModal() { document.getElementById('how-it-works-modal').hidden = true; }
+    document.getElementById('how-it-works-btn').addEventListener('click', openHowModal);
+
+    function openCsvModal() { document.getElementById('csv-modal').hidden = false; }
+    function closeCsvModal() { document.getElementById('csv-modal').hidden = true; }
+
+    function confirmImportCsv() {
+      closeCsvModal();
+      showToast('Successfully imported 14 leads from CSV! Leads list updated.');
+      const countEl = document.getElementById('badge-leads-count');
+      if (countEl) countEl.textContent = '62';
+    }
+
+    function openAddLeadModal() { document.getElementById('add-lead-modal').hidden = false; }
+    function closeAddLeadModal() { document.getElementById('add-lead-modal').hidden = true; }
+
+    function submitNewLead(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-lead-name').value;
+      const phone = document.getElementById('new-lead-phone').value;
+      const req = document.getElementById('new-lead-req').value;
+      const budget = document.getElementById('new-lead-budget').value;
+      const source = document.getElementById('new-lead-source').value;
+      const agent = document.getElementById('new-lead-agent').value;
+      const notes = document.getElementById('new-lead-notes').value;
+
+      const newId = 'lead_' + Date.now();
+      leadsData[newId] = {
+        id: newId,
+        name: name,
+        phone: phone,
+        stage: 'New',
+        meta: `${phone} · ${source} · Assigned to ${agent}`,
+        req: req,
+        budget: budget,
+        source: source,
+        approach: notes ? `Client preferences: ${notes}. Immediate qualification recommended.` : `High-intent inbound lead from ${source}. Follow up within 15 minutes.`,
+        action: `Book an introductory visit or call with ${agent}.`,
+        draft: `Hi ${name}, thank you for contacting PropNest regarding ${req}. We have 3 matching properties in your budget of ${budget}. When would be convenient for a quick walkthrough?`
+      };
+
+      closeAddLeadModal();
+      document.getElementById('add-lead-form').reset();
+      selectedLeadId = newId;
+
+      const countEl = document.getElementById('badge-leads-count');
+      if (countEl) countEl.textContent = String(Object.keys(leadsData).length);
+
+      if (currentView !== 'leads') {
+        switchView('leads');
+      } else {
+        renderLeadsTable();
+        selectLead(newId);
+      }
+      showToast(`Lead "${name}" added and AI approach generated!`);
+    }
+
+    function downloadCurrentHtml(e) {
+      if (e) e.preventDefault();
+      try {
+        const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'a.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded a.html successfully!');
+      } catch (err) {
+        window.open('/a.html', '_blank');
+      }
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSidebarContext('overview');
+      renderLeadsTable();
+      focusProperty('verandah');
+    });
+  </script>
+</body>
+</html>
